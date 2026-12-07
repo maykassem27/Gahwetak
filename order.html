@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Order | GAHWETAK</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="mood.html">GAHWETAK <span class="ar">جهوة ع كيفك</span></a>
+    <span class="who">Hi, <span data-customer-name></span></span>
+    <button class="cartbtn" id="cartBtn" type="button" aria-label="Open cart">🛒 <b id="cnt">0</b></button>
+  </header>
+
+  <!-- Cart drawer: the same on every page after the welcome page. Lines are cloned from the template below. -->
+  <div id="scrim"></div>
+  <aside id="drawer" aria-label="Cart">
+    <div class="dh"><h3>Your cart</h3><button id="closeCart" type="button" aria-label="Close">✕</button></div>
+    <div class="dl" id="drawerLines" data-when="filled" hidden></div>
+    <div class="dt" data-when="filled" hidden><span>Subtotal</span><b id="drawerSubtotal">0 EGP</b></div>
+    <a class="btn" href="checkout.html" data-when="filled" hidden>Go to Checkout</a>
+    <div class="empty" data-when="empty"><p>Your cart is empty. Let's fix that.</p><a class="btn" href="mood.html">Browse the menu</a></div>
+  </aside>
+  <template id="cartLineTemplate">
+    <div class="line">
+      <div><strong data-field="name"></strong><small data-field="options"></small><small data-field="unit"></small></div>
+      <div class="qty"><button type="button" data-action="dec">−</button><span data-field="qty"></span><button type="button" data-action="inc">+</button></div>
+      <button class="x" type="button" data-action="remove" aria-label="Remove">✕</button>
+    </div>
+  </template>
+
+  <main class="page-order">
+    <!-- Revealed by order.js once it has confirmed there is a fresh order to show -->
+    <div class="center panel narrow" id="orderContent" hidden>
+      <h1>Thank you, <span id="orderName"></span>! 🎉</h1>
+      <p class="sub">Your order is confirmed.</p>
+      <p class="big" id="orderNumber"></p>
+      <p>Total: <b id="orderTotal"></b></p>
+      <p>Preferred delivery time: <b id="orderTime"></b></p>
+      <p class="happy" id="happyMessage"></p>
+      <p class="note">Demo only: no real order was sent.</p>
+      <div class="next"><button class="btn" id="newOrder" type="button">Start a New Order</button></div>
+    </div>
+
+    <!-- The friendly messages; order.js shows one of them at random -->
+    <ul id="happyMessages" hidden>
+      <li>Great choice! Your coffee mood is in good hands. ☕</li>
+      <li>Coffee makes everything better. Enjoy! 😊</li>
+      <li>Good taste detected. We're excited for you! ✨</li>
+      <li>Your perfect cup is on its way (in our demo world)! 🎉</li>
+    </ul>
+  </main>
+
+  <div id="toast"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/order.js"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iced Coffee | GAHWETAK</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="mood.html">GAHWETAK <span class="ar">جهوة ع كيفك</span></a>
+    <span class="who">Hi, <span data-customer-name></span></span>
+    <button class="cartbtn" id="cartBtn" type="button" aria-label="Open cart">🛒 <b id="cnt">0</b></button>
+  </header>
+
+  <!-- Cart drawer: the same on every page after the welcome page. Lines are cloned from the template below. -->
+  <div id="scrim"></div>
+  <aside id="drawer" aria-label="Cart">
+    <div class="dh"><h3>Your cart</h3><button id="closeCart" type="button" aria-label="Close">✕</button></div>
+    <div class="dl" id="drawerLines" data-when="filled" hidden></div>
+    <div class="dt" data-when="filled" hidden><span>Subtotal</span><b id="drawerSubtotal">0 EGP</b></div>
+    <a class="btn" href="checkout.html" data-when="filled" hidden>Go to Checkout</a>
+    <div class="empty" data-when="empty"><p>Your cart is empty. Let's fix that.</p><a class="btn" href="mood.html">Browse the menu</a></div>
+  </aside>
+  <template id="cartLineTemplate">
+    <div class="line">
+      <div><strong data-field="name"></strong><small data-field="options"></small><small data-field="unit"></small></div>
+      <div class="qty"><button type="button" data-action="dec">−</button><span data-field="qty"></span><button type="button" data-action="inc">+</button></div>
+      <button class="x" type="button" data-action="remove" aria-label="Remove">✕</button>
+    </div>
+  </template>
+
+  <main class="page-iced">
+    <div class="bar"><a class="back" href="mood.html">← Back</a><h1>Iced Coffee</h1></div>
+    <div class="grid">
+      <article class="card" data-id="iced-americano" data-price="85" data-milk="false" data-extras="Extra Espresso Shot|Vanilla|Caramel|Whipped Cream">
+        <div class="img"><span>Iced Americano</span><img src="images/iced-americano.jpg" alt="Iced Americano" loading="lazy"></div>
+        <div class="body">
+          <h3>Iced Americano</h3>
+          <p>Fresh espresso poured over ice and chilled water for a refreshing coffee experience.</p>
+          <div class="row"><b>85 EGP</b><button class="btn sm" type="button" data-action="customize">Customize &amp; Add</button></div>
+        </div>
+      </article>
+      <article class="card" data-id="iced-latte" data-price="100" data-milk="true" data-extras="Extra Espresso Shot|Vanilla|Caramel|Whipped Cream">
+        <div class="img"><span>Iced Latte</span><img src="images/iced-latte.jpg" alt="Iced Latte" loading="lazy"></div>
+        <div class="body">
+          <h3>Iced Latte</h3>
+          <p>A smooth espresso blended with cold milk and ice.</p>
+          <div class="row"><b>100 EGP</b><button class="btn sm" type="button" data-action="customize">Customize &amp; Add</button></div>
+        </div>
+      </article>
+      <article class="card" data-id="iced-cappuccino" data-price="105" data-milk="true" data-extras="Extra Espresso Shot|Vanilla|Caramel|Whipped Cream">
+        <div class="img"><span>Iced Cappuccino</span><img src="images/iced-cappuccino.jpg" alt="Iced Cappuccino" loading="lazy"></div>
+        <div class="body">
+          <h3>Iced Cappuccino</h3>
+          <p>Chilled espresso mixed with cold milk and a creamy foam topping.</p>
+          <div class="row"><b>105 EGP</b><button class="btn sm" type="button" data-action="customize">Customize &amp; Add</button></div>
+        </div>
+      </article>
+      <article class="card" data-id="iced-mocha" data-price="115" data-milk="true" data-extras="Extra Espresso Shot|Vanilla|Caramel|Whipped Cream">
+        <div class="img"><span>Iced Mocha</span><img src="images/iced-mocha.jpg" alt="Iced Mocha" loading="lazy"></div>
+        <div class="body">
+          <h3>Iced Mocha</h3>
+          <p>Espresso, cold milk, chocolate sauce, and ice in one delicious drink.</p>
+          <div class="row"><b>115 EGP</b><button class="btn sm" type="button" data-action="customize">Customize &amp; Add</button></div>
+        </div>
+      </article>
+      <article class="card" data-id="iced-caramel-macchiato" data-price="125" data-milk="true" data-extras="Extra Espresso Shot|Vanilla|Caramel|Whipped Cream">
+        <div class="img"><span>Iced Caramel Macchiato</span><img src="images/iced-caramel-macchiato.jpg" alt="Iced Caramel Macchiato" loading="lazy"></div>
+        <div class="body">
+          <h3>Iced Caramel Macchiato</h3>
+          <p>Layers of cold milk, espresso, vanilla, and sweet caramel sauce.</p>
+          <div class="row"><b>125 EGP</b><button class="btn sm" type="button" data-action="customize">Customize &amp; Add</button></div>
+        </div>
+      </article>
+      <article class="card" data-id="iced-spanish-latte" data-price="130" data-milk="true" data-extras="Extra Espresso Shot|Vanilla|Caramel|Whipped Cream">
+        <div class="img"><span>Iced Spanish Latte</span><img src="images/iced-spanish-latte.jpg" alt="Iced Spanish Latte" loading="lazy"></div>
+        <div class="body">
+          <h3>Iced Spanish Latte</h3>
+          <p>Strong espresso mixed with condensed milk and fresh cold milk.</p>
+          <div class="row"><b>130 EGP</b><button class="btn sm" type="button" data-action="customize">Customize &amp; Add</button></div>
+        </div>
+      </article>
+      <article class="card" data-id="iced-white-mocha" data-price="140" data-milk="true" data-extras="Extra Espresso Shot|Vanilla|Caramel|Whipped Cream">
+        <div class="img"><span>Iced White Mocha</span><img src="images/iced-white-mocha.jpg" alt="Iced White Mocha" loading="lazy"></div>
+        <div class="body">
+          <h3>Iced White Mocha</h3>
+          <p>A creamy combination of espresso, white chocolate, and chilled milk.</p>
+          <div class="row"><b>140 EGP</b><button class="btn sm" type="button" data-action="customize">Customize &amp; Add</button></div>
+        </div>
+      </article>
+      <article class="card" data-id="iced-pistachio-latte" data-price="155" data-milk="true" data-extras="Extra Espresso Shot|Vanilla|Caramel|Whipped Cream">
+        <div class="img"><span>Iced Pistachio Latte</span><img src="images/iced-pistachio-latte.jpg" alt="Iced Pistachio Latte" loading="lazy"></div>
+        <div class="body">
+          <h3>Iced Pistachio Latte</h3>
+          <p>Espresso and cold milk blended with smooth pistachio cream.</p>
+          <div class="row"><b>155 EGP</b><button class="btn sm" type="button" data-action="customize">Customize &amp; Add</button></div>
+        </div>
+      </article>
+    </div>
+    <div class="next"><a class="btn" href="extras.html">Continue to Coffee Companions</a></div>
+  </main>
+
+  <!-- "Customize & Add" window. menu.js fills in the drink's name/description and shows only the options that drink supports. -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <form class="sheet" id="customizeForm" novalidate>
+      <button class="close" id="modalClose" type="button" aria-label="Close">✕</button>
+      <h2 id="modalTitle"></h2>
+      <p class="sub" id="modalDesc"></p>
+      <fieldset id="sugarGroup"><legend>Sugar level</legend>
+        <label><input type="radio" name="sugar" value="No Sugar"> No Sugar</label>
+        <label><input type="radio" name="sugar" value="Less Sugar"> Less Sugar</label>
+        <label><input type="radio" name="sugar" value="Regular" checked> Regular</label>
+        <label><input type="radio" name="sugar" value="Extra Sugar"> Extra Sugar</label>
+      </fieldset>
+      <fieldset id="milkGroup"><legend>Milk choice</legend>
+        <label><input type="radio" name="milk" value="Whole Milk" checked> Whole Milk</label>
+        <label><input type="radio" name="milk" value="Skimmed Milk"> Skimmed Milk</label>
+        <label><input type="radio" name="milk" value="Oat Milk"> Oat Milk</label>
+        <label><input type="radio" name="milk" value="Almond Milk"> Almond Milk</label>
+      </fieldset>
+      <fieldset id="extrasGroup"><legend>Extras (+<span data-extra-price>10</span> EGP each)</legend>
+        <label class="extra-option"><input type="checkbox" name="extra" value="Extra Espresso Shot"> Extra Espresso Shot</label>
+        <label class="extra-option"><input type="checkbox" name="extra" value="Vanilla"> Vanilla</label>
+        <label class="extra-option"><input type="checkbox" name="extra" value="Caramel"> Caramel</label>
+        <label class="extra-option"><input type="checkbox" name="extra" value="Whipped Cream"> Whipped Cream</label>
+      </fieldset>
+      <div class="sum"><span>Base price</span><span id="modalBase">0 EGP</span><span>Extras</span><span id="modalExtras">0 EGP</span><b>Final price</b><b id="modalFinal">0 EGP</b></div>
+      <button class="btn" id="modalAdd" type="button">Add to Cart</button>
+    </form>
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coffee Companions | GAHWETAK</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="mood.html">GAHWETAK <span class="ar">جهوة ع كيفك</span></a>
+    <span class="who">Hi, <span data-customer-name></span></span>
+    <button class="cartbtn" id="cartBtn" type="button" aria-label="Open cart">🛒 <b id="cnt">0</b></button>
+  </header>
+
+  <!-- Cart drawer: the same on every page after the welcome page. Lines are cloned from the template below. -->
+  <div id="scrim"></div>
+  <aside id="drawer" aria-label="Cart">
+    <div class="dh"><h3>Your cart</h3><button id="closeCart" type="button" aria-label="Close">✕</button></div>
+    <div class="dl" id="drawerLines" data-when="filled" hidden></div>
+    <div class="dt" data-when="filled" hidden><span>Subtotal</span><b id="drawerSubtotal">0 EGP</b></div>
+    <a class="btn" href="checkout.html" data-when="filled" hidden>Go to Checkout</a>
+    <div class="empty" data-when="empty"><p>Your cart is empty. Let's fix that.</p><a class="btn" href="mood.html">Browse the menu</a></div>
+  </aside>
+  <template id="cartLineTemplate">
+    <div class="line">
+      <div><strong data-field="name"></strong><small data-field="options"></small><small data-field="unit"></small></div>
+      <div class="qty"><button type="button" data-action="dec">−</button><span data-field="qty"></span><button type="button" data-action="inc">+</button></div>
+      <button class="x" type="button" data-action="remove" aria-label="Remove">✕</button>
+    </div>
+  </template>
+
+  <main class="page-extras">
+    <div class="bar"><a class="back" href="mood.html">← Back to coffee</a></div>
+    <div class="center"><h1>Coffee Companions</h1><p class="sub">Every coffee deserves a little something on the side.</p></div>
+    <div class="grid" id="companionGrid">
+      <article class="card" data-id="butter-croissant" data-price="65">
+        <div class="img"><span>Butter Croissant</span><img src="images/butter-croissant.jpg" alt="Butter Croissant" loading="lazy"></div>
+        <div class="body">
+          <h3>Butter Croissant</h3>
+          <p>A freshly baked, flaky pastry with a rich buttery flavor.</p>
+          <div class="row"><b>65 EGP</b>
+            <button class="btn sm" type="button" data-action="add">Add</button>
+            <div class="qty" hidden><button type="button" data-action="dec">−</button><span data-field="qty">0</span><button type="button" data-action="inc">+</button></div>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-id="choc-chip-cookies" data-price="55">
+        <div class="img"><span>Chocolate Chip Cookies</span><img src="images/choc-chip-cookies.jpg" alt="Chocolate Chip Cookies" loading="lazy"></div>
+        <div class="body">
+          <h3>Chocolate Chip Cookies</h3>
+          <p>Soft and chewy cookies filled with delicious chocolate chips.</p>
+          <div class="row"><b>55 EGP</b>
+            <button class="btn sm" type="button" data-action="add">Add</button>
+            <div class="qty" hidden><button type="button" data-action="dec">−</button><span data-field="qty">0</span><button type="button" data-action="inc">+</button></div>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-id="choc-brownie" data-price="75">
+        <div class="img"><span>Chocolate Brownie</span><img src="images/choc-brownie.jpg" alt="Chocolate Brownie" loading="lazy"></div>
+        <div class="body">
+          <h3>Chocolate Brownie</h3>
+          <p>A rich, fudgy chocolate brownie with a soft and moist center.</p>
+          <div class="row"><b>75 EGP</b>
+            <button class="btn sm" type="button" data-action="add">Add</button>
+            <div class="qty" hidden><button type="button" data-action="dec">−</button><span data-field="qty">0</span><button type="button" data-action="inc">+</button></div>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-id="classic-cheesecake" data-price="100">
+        <div class="img"><span>Classic Cheesecake</span><img src="images/classic-cheesecake.jpg" alt="Classic Cheesecake" loading="lazy"></div>
+        <div class="body">
+          <h3>Classic Cheesecake</h3>
+          <p>Creamy cheesecake served on a buttery biscuit base.</p>
+          <div class="row"><b>100 EGP</b>
+            <button class="btn sm" type="button" data-action="add">Add</button>
+            <div class="qty" hidden><button type="button" data-action="dec">−</button><span data-field="qty">0</span><button type="button" data-action="inc">+</button></div>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-id="cinnamon-roll" data-price="85">
+        <div class="img"><span>Cinnamon Roll</span><img src="images/cinnamon-roll.jpg" alt="Cinnamon Roll" loading="lazy"></div>
+        <div class="body">
+          <h3>Cinnamon Roll</h3>
+          <p>A soft baked roll filled with cinnamon sugar and topped with cream cheese frosting.</p>
+          <div class="row"><b>85 EGP</b>
+            <button class="btn sm" type="button" data-action="add">Add</button>
+            <div class="qty" hidden><button type="button" data-action="dec">−</button><span data-field="qty">0</span><button type="button" data-action="inc">+</button></div>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-id="blueberry-muffin" data-price="70">
+        <div class="img"><span>Blueberry Muffin</span><img src="images/blueberry-muffin.jpg" alt="Blueberry Muffin" loading="lazy"></div>
+        <div class="body">
+          <h3>Blueberry Muffin</h3>
+          <p>A fluffy muffin filled with juicy blueberries and a lightly sweet crust.</p>
+          <div class="row"><b>70 EGP</b>
+            <button class="btn sm" type="button" data-action="add">Add</button>
+            <div class="qty" hidden><button type="button" data-action="dec">−</button><span data-field="qty">0</span><button type="button" data-action="inc">+</button></div>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-id="mini-donuts" data-price="80">
+        <div class="img"><span>Mini Donuts</span><img src="images/mini-donuts.jpg" alt="Mini Donuts" loading="lazy"></div>
+        <div class="body">
+          <h3>Mini Donuts</h3>
+          <p>A box of soft mini donuts coated with chocolate and sugar.</p>
+          <div class="row"><b>80 EGP</b>
+            <button class="btn sm" type="button" data-action="add">Add</button>
+            <div class="qty" hidden><button type="button" data-action="dec">−</button><span data-field="qty">0</span><button type="button" data-action="inc">+</button></div>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-id="turkey-cheese-sandwich" data-price="120">
+        <div class="img"><span>Turkey &amp; Cheese Sandwich</span><img src="images/turkey-cheese-sandwich.jpg" alt="Turkey &amp; Cheese Sandwich" loading="lazy"></div>
+        <div class="body">
+          <h3>Turkey &amp; Cheese Sandwich</h3>
+          <p>A toasted sandwich filled with smoked turkey, melted cheese, and fresh lettuce.</p>
+          <div class="row"><b>120 EGP</b>
+            <button class="btn sm" type="button" data-action="add">Add</button>
+            <div class="qty" hidden><button type="button" data-action="dec">−</button><span data-field="qty">0</span><button type="button" data-action="inc">+</button></div>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="next"><a class="btn ghost" href="checkout.html">Skip this step</a><a class="btn" href="checkout.html">Continue to Checkout (<span id="cartCount">0</span>)</a></div>
+  </main>
+
+  <div id="toast"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/extras.js"></script>
+</body>
+</html>
